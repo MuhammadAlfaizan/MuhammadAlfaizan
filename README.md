@@ -1,4 +1,13 @@
 # <h1 align="center">Hi👋, I'm Muhammad Alfaizan</h1>
+<!-- HEADER BANNER -->
+<p align="center">
+  <img src="assets/banner.svg" width="100%" alt="Alfaizan Banner"/>
+</p>
+
+<!-- TYPING ANIMATION -->
+<h3 align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3000&pause=1000&color=A855F7&center=true&vCenter=true&width=600&lines=Linux+Enthusiast;Python+Developer;Web+Developer;Technology+Explorer" />
+</h3>
 
 <p align="center">
   <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=28&pause=1200&color=00C4FF&center=true&vCenter=true&width=900&lines=Software+Engineer+in+Progress;Web+Developer;Front-End+Developer;Machine+Learning+Enthusiast;Data+Analytics+Learner;System+Design+Explorer;Always+Learning+New+Things" />
