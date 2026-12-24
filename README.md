@@ -16,6 +16,10 @@
   <img src="https://img.shields.io/badge/Learning-Everyday-blue?style=for-the-badge"/>
 </p>
 
+# GitHub Metrics
+
+![Metrics](./github-metrics.svg)
+
 ---
 
 ## 🚀 About Me
