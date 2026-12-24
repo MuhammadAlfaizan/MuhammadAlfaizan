@@ -67,16 +67,6 @@ goal:
 
 ---
 
-# 📊 Contribution Graph
-
-<p align="center">
-
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=MuhammadAlfaizan&theme=tokyo-night&hide_border=true"/>
-
-</p>
-
----
-
 
 # ⚡ Coding Activity
 
