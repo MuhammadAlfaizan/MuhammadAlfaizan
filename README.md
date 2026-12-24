@@ -1,5 +1,10 @@
 # <h1 align="center">Hi👋, I'm Muhammad Alfaizan</h1>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="dark.svg">
+  <img alt="Profil GitHub" src="light.svg">
+</picture>
+
 <!-- TYPING ANIMATION -->
 <h3 align="center">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3000&pause=1000&color=A855F7&center=true&vCenter=true&width=600&lines=Software+Engineer+in+Progress;Web+Developer;Front-End+Developer;Machine+Learning+Enthusiast;Data+Analytics+Learner;System+Design+Explorer;Always+Learning+New+Things"" />
