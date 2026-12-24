@@ -2,7 +2,7 @@ import json, os, time, datetime as dt, urllib.request
 from html import escape
 
 # ====== GANTI BAGIAN INI ======
-USER = "Muhammad Alfaizan"
+USER = "Muhammad_Alfaizan"
 BIRTHDAY = dt.date(2000, 1, 1)
 PHOTO = "foto.jpg"
 INFO = [
