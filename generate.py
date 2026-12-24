@@ -1,4 +1,4 @@
-import json, os, time, datetime as dt, urllib.request
+import json, os, re, time, datetime as dt, urllib.request
 from html import escape
 
 # ====== GANTI BAGIAN INI ======
@@ -83,12 +83,12 @@ def uptime():
     anchor = dt.date(BIRTHDAY.year + y, m + 1, min(BIRTHDAY.day, 28))
     return f"{months//12} years, {months%12} months, {(today-anchor).days} days"
 
-def ascii_art(dark, cols=44, rows=32):
-    if not os.path.exists(PHOTO):
-        return ["", "", "  [ taruh foto.jpg di sini ]"]
+def ascii_art(dark, box_w, box_h, cw=5.0, lh=9.5):
     from PIL import Image, ImageOps
     img = ImageOps.exif_transpose(Image.open(PHOTO)).convert("L")
-    img = ImageOps.autocontrast(ImageOps.fit(img, (cols * 8, rows * 17))).resize((cols, rows))
+    scale = min(box_w / img.width, box_h / img.height)  # proporsi asli, tanpa gepeng
+    cols, rows = max(1, int(img.width * scale / cw)), max(1, int(img.height * scale / lh))
+    img = ImageOps.autocontrast(img).resize((cols, rows))
     ramp = " .:-=+*#%@"
     if not dark:
         ramp = ramp[::-1]
@@ -106,16 +106,26 @@ def render(dark, data):
                 f'<tspan fill="{dim}">: {dots} </tspan><tspan fill="{val}">{escape(v)}</tspan>')
     lines = [title(f"{USER}@github")]
     for k, v in INFO:
-        lines.append(title(k) if k.startswith("- ") else row(k, uptime() if v is None else v))
+        if k.startswith("- "):
+            lines.append(title(k))
+        elif v != "":  # baris kosong disembunyikan
+            lines.append(row(k, uptime() if v is None else v))
     lines.append(title("- GitHub Stats"))
     lines += [row(k, v) for k, v in data]
-    def text(x, i, content, color=fg):
-        return f'<text x="{x}" y="{30+i*19}" fill="{color}" xml:space="preserve">{content}</text>'
-    out = [text(20, i, escape(l)) for i, l in enumerate(ascii_art(dark))]
-    out += [text(400, i, l) for i, l in enumerate(lines)]
-    h = max(len(lines), 32) * 19 + 30
+
+    pad, step = 24, 19
+    box_w, box_h = 370, (len(lines) - 1) * step + 14  # setinggi blok teks
+    h = box_h + pad * 2
+    out = [f'<text x="420" y="{pad+12+i*step}" textLength="{len(re.sub("<[^>]+>", "", l))*7.7:.0f}" '
+           f'fill="{fg}" xml:space="preserve">{l}</text>' for i, l in enumerate(lines)]
+    art = ascii_art(dark, box_w, box_h)
+    x = pad + (box_w - len(art[0]) * 5) / 2
+    top = pad + (box_h - len(art) * 9.5) / 2
+    out += [f'<text x="{x:.0f}" y="{top+8+i*9.5:.1f}" font-size="9" textLength="{len(l)*5}" '
+            f'lengthAdjust="spacingAndGlyphs" fill="{fg}" xml:space="preserve">{escape(l)}</text>'
+            for i, l in enumerate(art)]
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="920" height="{h}" '
-            f'font-family="Consolas,Menlo,monospace" font-size="14">'
+            f'viewBox="0 0 920 {h}" font-family="Consolas,Menlo,monospace" font-size="14">'
             f'<rect width="100%" height="100%" rx="10" fill="{bg}"/>{"".join(out)}</svg>')
 
 data = stats()
