@@ -35,7 +35,7 @@ current_focus:
   - 📊 Data Analytics
 
 currently_learning:
-  - Cloud Computing
+  - Web Development
   - MLOps
   - Distributed Systems
   - Large Language Models (LLMs)
@@ -88,7 +88,7 @@ goal:
 
 | Project                     | Description                | Tech            |
 | --------------------------- | -------------------------- | --------------- |
-| 🌐 Portfolio Website        | Personal portfolio website | React, Tailwind |
+| 🌐 Portfolio Website        | Personal portfolio website | Nodejs 
 | 🤖 Machine Learning Project | AI & Prediction Model      | Python          |
 | 📊 Data Analytics Dashboard | Interactive Dashboard      | Python, SQL     |
 | 🛒 Full Stack Web App       | Modern Web Application     | Laravel + React |
